@@ -184,5 +184,7 @@ g.globalAlpha=p.l;g.strokeStyle=`hsl(${p.c} 100% 70%)`;g.lineWidth=2;g.beginPath
 for(const[x,tw,th,win]of towers){g.fillStyle='#070719';g.fillRect(x,h-th,tw,th);g.fillStyle='#ffd87a';for(const[i,y]of win)g.fillRect(x+i,h-th+y,3,4)}
 if(!calm)requestAnimationFrame(draw)}
 setup();draw(0);addEventListener('resize',()=>{setup();if(calm)draw(0)})})();
+(function(){const el=document.createElement('div');el.id='bat';el.style.cssText='position:absolute;right:10px;bottom:10px;z-index:3;background:#0c0a26cc;color:#fff8ef;border-radius:99px;padding:6px 12px;font:600 .8rem Poppins,sans-serif;pointer-events:none';el.hidden=true;document.querySelector('.phone').appendChild(el);
+if(navigator.getBattery)navigator.getBattery().then(b=>{const show=()=>{el.textContent=(b.charging?'⚡ ':'🔋 ')+'Aap ki battery: '+Math.round(b.level*100)+'%';el.hidden=false};show();b.addEventListener('levelchange',show);b.addEventListener('chargingchange',show)}).catch(()=>{})})();
 </script>
 </body></html>
